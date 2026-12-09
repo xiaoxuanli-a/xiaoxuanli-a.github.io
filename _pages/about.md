@@ -52,21 +52,14 @@ redirect_from:
   <section class="home-section" aria-labelledby="work-title">
     <h2 id="work-title">Selected Work</h2>
     <ul class="home-work-list">
+      {% assign selected = site.publications | where: "selected", true | sort: "date" | reverse %}
+      {% for paper in selected %}
       <li>
-        <a class="home-work-title" href="https://openreview.net/forum?id=6snQ8zlSKn">PACO: Partial-order-Augmented Continuous Optimization for Differentiable Causal Discovery</a>
-        <span class="home-work-authors">Xiaoxuan Li, Junda Wu, Julian McAuley, Lina Yao, Tong Yu</span>
-        <span class="home-work-meta">NeurIPS 2026</span>
+        <a class="home-work-title" href="{{ paper.link | default: paper.url | escape }}">{{ paper.title | escape }}</a>
+        <span class="home-work-authors">{{ paper.author | escape }}</span>
+        <span class="home-work-meta">{{ paper.venue | escape }} {{ paper.date | date: "%Y" }}</span>
       </li>
-      <li>
-        <a class="home-work-title" href="/publication/2024-11-27-multi-llm-cd">Regularized Multi-LLMs Collaboration for Enhanced Score-based Causal Discovery</a>
-        <span class="home-work-authors">Xiaoxuan Li, Yao Liu, Ruoyu Wang, Lina Yao</span>
-        <span class="home-work-meta">2024</span>
-      </li>
-      <li>
-        <span class="home-work-title">Deconfounded Causality-Aware Parameter-Efficient Fine-Tuning for Problem-Solving Improvement of LLMs</span>
-        <span class="home-work-authors">Ruoyu Wang, Xiaoxuan Li, Lina Yao</span>
-        <span class="home-work-meta">2024</span>
-      </li>
+      {% endfor %}
     </ul>
   </section>
 </main>
